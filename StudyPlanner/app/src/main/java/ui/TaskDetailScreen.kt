@@ -1,21 +1,13 @@
 
 package sa.edu.iau.cshj.studyplanner.ui
 
-import android.content.Intent
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.*
 import androidx.compose.material3.Button
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.tooling.preview.Preview
 
 data class TaskDetailUiState(
     val title: String
@@ -32,29 +24,21 @@ fun TaskDetailScreen(
         modifier = modifier
             .fillMaxSize()
             .padding(24.dp),
-        verticalArrangement = Arrangement.spacedBy(20.dp)
+        verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         Text(
-            text = "Task Details",
-            style = MaterialTheme.typography.headlineMedium
+            text = "Task Details"
         )
 
         Text(
-            text = uiState.title,
-            style = MaterialTheme.typography.titleLarge
+            text = uiState.title
         )
 
-        Button(
-            onClick = onShareClick,
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Text("Share Task")
+        Button(onClick = onShareClick) {
+            Text("Share")
         }
 
-        OutlinedButton(
-            onClick = onBackClick,
-            modifier = Modifier.fillMaxWidth()
-        ) {
+        Button(onClick = onBackClick) {
             Text("Back")
         }
     }
@@ -62,7 +46,7 @@ fun TaskDetailScreen(
 
 @Preview(showBackground = true)
 @Composable
-fun TaskDetailScreenPreview1() {
+fun TaskDetailPreviewOne() {
     TaskDetailScreen(
         uiState = TaskDetailUiState("Study Data Structures"),
         onShareClick = {},
@@ -72,36 +56,10 @@ fun TaskDetailScreenPreview1() {
 
 @Preview(showBackground = true)
 @Composable
-fun TaskDetailScreenPreview2() {
+fun TaskDetailPreviewTwo() {
     TaskDetailScreen(
         uiState = TaskDetailUiState("Complete Android Lab"),
         onShareClick = {},
         onBackClick = {}
-    )
-}
-
-@Composable
-fun TaskDetailRoute(
-    title: String,
-    onBackClick: () -> Unit
-) {
-    val context = LocalContext.current
-
-    TaskDetailScreen(
-        uiState = TaskDetailUiState(title),
-        onShareClick = {
-            val sendIntent = Intent(Intent.ACTION_SEND).apply {
-                putExtra(
-                    Intent.EXTRA_TEXT,
-                    "Today I'm studying: $title"
-                )
-                type = "text/plain"
-            }
-
-            context.startActivity(
-                Intent.createChooser(sendIntent, "Share via")
-            )
-        },
-        onBackClick = onBackClick
     )
 }
