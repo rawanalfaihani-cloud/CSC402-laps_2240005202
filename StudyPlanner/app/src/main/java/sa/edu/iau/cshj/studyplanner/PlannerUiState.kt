@@ -1,7 +1,10 @@
+
 package sa.edu.iau.cshj.studyplanner
 
 data class PlannerUiState(
-    val name: String = "Rawan",
-    val totalTasks: Int = 7,
-    val completedTasks: Int = 3
+    val tasks: List<String> = listOf(
+        "Study Data Structures",
+        "Complete Android Lab",
+        "Review Computer Organization"
+    )
 )
